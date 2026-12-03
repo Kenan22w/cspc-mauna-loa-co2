@@ -6,7 +6,7 @@ channels:
   - nodefaults
 
 dependencies:
-  - python=3.11.x
+  - python=3.11.16
   - numpy=2.4.6
   - pandas=2.3.3
   - scipy=1.17.1
