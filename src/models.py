@@ -309,7 +309,7 @@ def compute_seasonal_cycle(segment_df, model_q2):
 
     # Calculate statistics for each calendar month
     monthly_data = segment_df[
-        ["month", "co2_ppm"]
+        ["month"]
     ].copy()
 
     monthly_data["seasonal_residual"] = seasonal_residual
@@ -317,7 +317,7 @@ def compute_seasonal_cycle(segment_df, model_q2):
 
     statistics = monthly_data.groupby("month").agg(
         seasonal_ppm=("seasonal_ppm", "mean"),
-        observed_mean_ppm=("co2_ppm", "mean"),
+        observed_mean_ppm=("seasonal_residual", "mean"),
         q25_ppm=("seasonal_residual", lambda x: x.quantile(0.25)),
         q75_ppm=("seasonal_residual", lambda x: x.quantile(0.75))
     )

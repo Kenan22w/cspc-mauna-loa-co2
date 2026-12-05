@@ -76,6 +76,9 @@ def test_fit_and_predict_harmonic_model():
 
     assert len(predictions) == 12
     assert np.isfinite(predictions).all()
+    assert predictions == pytest.approx(
+        future["co2_ppm"].to_numpy(), abs=1e-8
+    )
 
 
 def test_fit_model_rejects_too_few_observations():
@@ -193,13 +196,11 @@ def test_compute_amplitude_spectrum():
     peaks = (
         spectrum[spectrum["cycles_per_year"] > 0]
         .nlargest(2, "amplitude_ppm")
+        .sort_values("cycles_per_year")
     )
 
-    frequencies = sorted(
-        peaks["cycles_per_year"].tolist()
-    )
-
-    assert frequencies == pytest.approx([1.0, 2.0])
+    assert peaks["cycles_per_year"].tolist() == pytest.approx([1.0, 2.0])
+    assert peaks["amplitude_ppm"].tolist() == pytest.approx([2.8, 0.8], abs=0.01)
 
     assert np.isfinite(
         spectrum["amplitude_ppm"]
@@ -227,6 +228,10 @@ def test_compute_seasonal_cycle():
     assert np.isfinite(
         result["seasonal_ppm"]
     ).all()
+
+    assert result["observed_mean_ppm"].to_numpy() == pytest.approx(
+        result["seasonal_ppm"].to_numpy(), abs=1e-6
+    )
 
 
 def test_compute_error_metrics():
