@@ -3,23 +3,19 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pathlib import Path
-
 from src.analysis import (
     eligible_origins,
     evaluate_origin,
-    grid_sensitivity,
-    gain_percent
+    grid_sensitivity
 )
 
 from src.models import compute_mse_decomposition
-
-
-DATA_PATH = Path("data/observations.csv")
+from src.prepare import RAW_PATH, clean_observations
 
 
 def load_observations():
-    return pd.read_csv(DATA_PATH)
+    raw = pd.read_csv(RAW_PATH)
+    return clean_observations(raw)
 
 
 def test_eligible_origins_real_data():
