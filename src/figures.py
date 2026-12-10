@@ -180,19 +180,22 @@ def make_diagnostics_figure(data):
             zorder=3
         )
 
+        unit = "cycle/yr" if frequency == 1.0 else "cycles/yr"
+
         ax.annotate(
-            f'{frequency:.0f} cycle/yr\n'
+            f'{frequency:.0f} {unit}\n'
             f'{peak["amplitude_ppm"]:.2f} ppm',
             xy=(
                 peak["cycles_per_year"],
                 peak["amplitude_ppm"]
             ),
-            xytext=(-18,10),
+            xytext=(-18, 10),
             textcoords="offset points",
             fontsize=8
         )
 
     ax.set_xlim(0, 6)
+    ax.set_ylim(-0.1, 3.35)
     ax.set_xlabel("Frequency (cycles/year)")
     ax.set_ylabel("Amplitude (ppm)")
     ax.set_title("A. Fourier spectrum")
