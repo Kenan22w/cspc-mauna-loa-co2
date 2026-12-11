@@ -5,14 +5,19 @@
 
 Dataset: Carbon Dioxide Levels in Atmosphere
 
-Source: https://www.kaggle.com/datasets/ucsandiego/carbon-dioxide
+Kaggle source:
+https://www.kaggle.com/datasets/ucsandiego/carbon-dioxide
 
-Scientific source: Scripps CO2 Program, Mauna Loa Observatory, Hawaii.
+Scientific source: Scripps CO2 Program, Scripps Institution of
+Oceanography, University of California, San Diego.
 
-The dataset contains monthly measurements of atmospheric
-carbon dioxide concentration, expressed in ppm.
+The measurements were collected at Mauna Loa Observatory,
+Hawaii, at an elevation of 3,397 metres.
 
-## Original Data
+Original scientific source:
+https://scrippsco2.ucsd.edu/data/atmospheric-co2-data/sampling-station-records/mauna-loa-observatory-hawaii/
+
+## Original Data and Integrity
 
 File: data/raw/archive.csv
 
@@ -21,64 +26,46 @@ SHA-256:
 
 Original rows: 720
 Original columns: 7
+Observed measurements: 703
+Missing measurements: 17
+
+The measurements represent monthly atmospheric CO2
+concentrations in parts per million (ppm).
 
 ## Data Preparation
 
-For this project, we use only three columns:
+Only the following original columns are used:
 
 - Year
 - Month
 - Carbon Dioxide (ppm)
 
-The fitted and adjusted columns are not used because
-our analysis is based on the original measurements.
-
 Rows with missing CO2 measurements are removed.
-We do not interpolate or estimate missing values.
+No interpolation or estimation is performed.
 
-Expected observed measurements: 703
-Expected missing measurements: 17
+The fitted and adjusted columns are excluded because
+they contain processed values rather than independent
+original measurements.
 
+For example, in June 1958, the original CO2 measurement
+is missing, but the fitted CO2 column contains 317.22 ppm.
 
-
-## Scientific Source and Location
-
-The measurements come from the Scripps CO2 Program
-at Mauna Loa Observatory, Hawaii.
-
-The observatory is located at an elevation of 3,397 metres.
-
-Original scientific source:
-https://scrippsco2.ucsd.edu/data/atmospheric-co2-data/sampling-station-records/mauna-loa-observatory-hawaii/
+Using fitted values would mix measured data with
+model-derived estimates.
 
 ## Data Attribution
 
-Credit: Scripps Institution of Oceanography
-at the University of California, San Diego.
+Credit: Scripps Institution of Oceanography,
+University of California, San Diego.
 
-Scripps CO2 Program data and graphics are licensed
+The Scripps CO2 Program data and graphics are licensed
 under Creative Commons Attribution 4.0 International
 (CC BY 4.0).
 
 License:
 https://creativecommons.org/licenses/by/4.0/
 
-The Kaggle dataset used in this project is available at:
-https://www.kaggle.com/datasets/ucsandiego/carbon-dioxide
-
-Note: The Kaggle listing currently displays its own
-license as unknown. The Scripps attribution above
-refers to the original scientific source.
-
-## Why We Exclude Fitted Columns
-
-We use only the original measured CO2 values.
-
-For example, in June 1958, the original CO2 measurement
-is missing, while the fitted CO2 column contains 317.22 ppm.
-
-This fitted value is produced by a mathematical fitting
-procedure, rather than being a direct measurement.
-
-We exclude fitted and adjusted columns to avoid mixing
-original observations with model-derived values.
+The Kaggle listing currently identifies its own dataset
+license as unknown. The attribution above refers to
+the original Scripps scientific source, not a separate
+license grant from Kaggle.

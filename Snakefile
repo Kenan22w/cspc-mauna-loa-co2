@@ -11,6 +11,7 @@ rule all:
         "results/cycle.csv",
         "results/grid_sensitivity.csv",
         "results/summary.json",
+        "results/domain_summary.json",
         "results/figures/record.pdf",
         "results/figures/diagnostics.pdf",
         "results/figures/forecast.pdf"
@@ -58,3 +59,11 @@ rule figures:
         "results/figures/forecast.pdf"
     shell:
         "python src/figures.py"
+rule domain_checks:
+    input:
+        "data/observations.csv",
+        "src/domain_checks.py"
+    output:
+        "results/domain_summary.json"
+    shell:
+        "python src/domain_checks.py"
