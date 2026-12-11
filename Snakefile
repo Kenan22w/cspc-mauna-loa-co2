@@ -59,11 +59,14 @@ rule figures:
         "results/figures/forecast.pdf"
     shell:
         "python src/figures.py"
+
 rule domain_checks:
     input:
         "data/observations.csv",
+        "src/models.py",
         "src/domain_checks.py"
     output:
         "results/domain_summary.json"
     shell:
         "python src/domain_checks.py"
+
