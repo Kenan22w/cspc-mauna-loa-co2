@@ -99,7 +99,7 @@ The pipeline prepares the observations, performs the statistical analysis, runs 
 | Amin Mammadzada | Computer Science 3 | Figures, Snakemake workflow and project documentation |
 | Fuad Mammadli | Chemistry 1 | Domain checks and atmospheric chemistry interpretation |
 | Misir Hajiyev | Chemistry 2 | Literature review, data section and seasonal interpretation |
-| Nigar Orujova | Chemical Engineering | Research introduction, discussion and scientific interpretation |
+| Nigar Orujova | Petroleum Engineering | Research introduction, discussion and scientific interpretation |
 
 
 ## 8. License and AI Usage
